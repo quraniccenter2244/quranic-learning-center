@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Admission | Quranic Learning Center</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8f6;
+  color: #333;
+  margin: 0;
+  line-height: 1.6;
+}
+header {
+  background: #176b45;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+main {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+input, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  font-size: 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+button {
+  background: #176b45;
+  color: white;
+  border: none;
+  margin-top: 22px;
+  cursor: pointer;
+}
+a { color: #176b45; }
+</style>
+</head>
+<body>
 
+<header>
+<h1>Online Admission</h1>
+<p>Quranic Learning Center</p>
+</header>
+
+<main>
+<h2>Book Your Free Trial</h2>
+<p>Apply for 3 Days Free Trial Quran Classes.</p>
+
+<form id="admission">
+<label for="parent">Parent or Guardian Name</label>
+<input id="parent" required>
+
+<label for="age">Student Age</label>
+<input id="age" type="number" min="1" max="120" required>
+
+<label for="course">Select a Course</label>
+<select id="course" required>
+  <option value="">Choose a course</option>
+  <option>Basic Quran Reading and Qaida</option>
+  <option>Quran Reading with Tajweed</option>
+  <option>Quran Memorization</option>
+</select>
+
+<button type="submit">Send Application on WhatsApp</button>
+</form>
+
+<p>WhatsApp کھلنے کے بعد Send دبائیں۔</p>
+<p><a href="index.html">← Back to Home</a></p>
+</main>
+
+<script>
+document.getElementById("admission").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("parent").value.trim();
+  const age = document.getElementById("age").value;
+  const course = document.getElementById("course").value;
+  const message = "Assalamu Alaikum! I would like to book a free trial Quran class.\n"
+    + "Parent/Guardian: " + name + "\n"
+    + "Student Age: " + age + "\n"
+    + "Course: " + course;
+  window.location.href = "https://wa.me/923135454328?text=" + encodeURIComponent(message);
+});
+</script>
+
+</body>
+</html>
